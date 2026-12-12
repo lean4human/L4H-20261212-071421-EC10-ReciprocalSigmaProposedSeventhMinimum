@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For argument one, the sole divisor is one and the sole reciprocal term is one. The qualifying set excludes argument zero.",
+      "clause": "divisor-sum",
+      "conclusion": "The finite rational sum in Lean is the same numerical function to which the OEIS definition applies the floor.",
+      "definitions": "ArithmeticFunction.sigma at exponent one sums the divisors themselves. Its value is cast to the rationals before taking its reciprocal.",
+      "dependencies": "The target uses the Mathlib natural divisor finset and divisor-sum arithmetic function. The OEIS note names the same sum and its example code uses the sum of divisors.",
+      "hypotheses": "Positivity of the eligible argument ensures positive divisors, so each divisor sum contains the unit divisor and is strictly positive.",
+      "nonvacuity": "Every positive divisor contributes a well-defined reciprocal. The unit divisor always contributes one.",
+      "quantifiers": "The outer sum ranges over every positive divisor of the argument. The inner sum ranges over every positive divisor of that divisor.",
+      "scope_and_credit": "The reciprocal-sum definition comes from the sequence entry created by Jaroslav Krizek. The signed seventh-term proposal is Yamanouchi’s contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural type includes zero, which the predicate excludes. One remains in the domain and its floor is one.",
+      "clause": "positive-rational-domain",
+      "conclusion": "The target tests the floor of the exact rational value against the integer seven over the intended positive domain.",
+      "definitions": "The rational codomain and explicit cast of the natural divisor sum make the division exact. Integer floor is then applied to the rational sum.",
+      "dependencies": "The divisor finset supplies positive divisors for a positive argument. The rational and integer types implement exact division and floor.",
+      "hypotheses": "The source stipulates positive arguments and divisors. The set predicate explicitly requires strict positivity for eligibility.",
+      "nonvacuity": "The positivity guard leaves positive arguments available. The candidate membership obligation checks a specific eligible value at the seventh level.",
+      "quantifiers": "All arguments in the qualifying set are positive naturals. Each divisor index is taken from the finite set of positive divisors of the corresponding argument.",
+      "scope_and_credit": "These domain conditions unpack the OEIS sequence definition. The specific seventh-term assertion comes from Yamanouchi’s signed comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes the bound itself. Zero and one are discarded by primality, and bounds below two yield an empty product of one.",
+      "clause": "primorial",
+      "conclusion": "The six Lean primorials denote the same six prime products indicated by the hash signs in the signed comment.",
+      "definitions": "The filtered range through the bound implements the primorial, and the identity map contributes each prime itself.",
+      "dependencies": "Mathlib finite products, bounded natural ranges and Nat.Prime supply the primorial definition in the frozen target.",
+      "hypotheses": "The bound is a natural number. Every factor satisfies the primality filter and lies within that bound.",
+      "nonvacuity": "All factors admitted by the prime filter are positive, so every primorial used for the proposed integer is positive.",
+      "quantifiers": "The product indexes every prime at most the given bound, with each such prime taken once.",
+      "scope_and_credit": "Yamanouchi’s comment uses the prime-product notation for the candidate. The frozen manuscript spells out its inclusive meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds two and three include their endpoint primes. The powers apply to the entire corresponding primorials.",
+      "clause": "candidate",
+      "conclusion": "The Lean candidate is exactly the full product in the signed comment, which determines the digits abbreviated in the decimal display.",
+      "definitions": "The prime-product bounds are three hundred forty-nine, twenty-three, seven, five, three and two in that order. The last two products are squared and cubed respectively.",
+      "dependencies": "The candidate depends on the local Mathlib-based primorial definition and natural multiplication and exponentiation.",
+      "hypotheses": "Every factor is a prime product over a bounded range. The result and both exponentiations are in the natural numbers.",
+      "nonvacuity": "A finite product of positive prime products is positive. This yields positivity of the specified integer.",
+      "quantifiers": "The signed comment fixes a single candidate. Its six bounds and two nontrivial exponents are constants.",
+      "scope_and_credit": "Yamanouchi supplied this exact candidate in his signed December 2015 comment. The formalization preserves the proposed integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A total of seven qualifies and a total of eight falls outside the seventh level. Zero is excluded by positivity.",
+      "clause": "attainment",
+      "conclusion": "The membership component of IsLeast entails that the candidate satisfies both eligibility conditions.",
+      "definitions": "The qualifying set combines strict natural positivity with integer floor equality. Its numerical input is the rational reciprocal divisor sum.",
+      "dependencies": "Membership uses the set predicate inside IsLeast and the Mathlib integer floor on the rational total.",
+      "hypotheses": "Eligibility requires the candidate to be positive and the floor of its reciprocal divisor-sum total to equal seven.",
+      "nonvacuity": "The archived calculation places the candidate strictly between seven and eight. Membership remains an explicit obligation of the target.",
+      "quantifiers": "Set membership is asserted at the fixed proposed candidate, providing a specific witness of eligibility.",
+      "scope_and_credit": "The OEIS definition makes eligibility part of being the seventh term. Yamanouchi’s signed comment provides the proposed eligible integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed for the candidate itself. An argument whose total equals eight belongs to a different floor level.",
+      "clause": "global-lower-bound",
+      "conclusion": "The lower-bound component of IsLeast says that the candidate is at most every qualifying natural argument.",
+      "definitions": "The natural order compares the fixed candidate with each qualifying member. The comparison permits equality at the candidate.",
+      "dependencies": "The order predicate IsLeast supplies both membership and the lower-bound statement. The sequence meaning comes from the OEIS definition.",
+      "hypotheses": "A natural argument is subject to the bound precisely when it is positive and its reciprocal divisor sum has floor seven.",
+      "nonvacuity": "The membership component requires the candidate to be in the quantified set. A smaller qualifying argument would refute the bound.",
+      "quantifiers": "The lower-bound component ranges over every positive integer whose reciprocal sum has floor seven, with no finite search limit.",
+      "scope_and_credit": "This is Yamanouchi’s fixed seventh-term proposal. The registered common-minimum theorem equates two minima and leaves the value of this particular minimum to be determined.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "623a688e4132980380b13d37d305b5eeaa06de8098d9d152d36cb0f818c3190d",
+  "repository": "lean4human/L4H-20261212-071421-EC10-ReciprocalSigmaProposedSeventhMinimum",
+  "reviewer_operation": "site-review-o0ldhnHmosijC4o_qT8GAKsT-buuWlo0n-WDojzJCyA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence definition specifies the least positive argument at a fixed floor level, and Yamanouchi’s signed comment supplies the seventh-level candidate as a complete primorial product. The six audited clauses cover the reciprocal sum, positive rational domain, primorial convention, all factors and exponents, attainment at the candidate, and the lower bound over every qualifying argument.",
+  "source_digest": "683a28ee0499d32bca051ee2c190543f12fc2169dc2b34aac38e7b3f7d6205db",
+  "target_id": "proposition"
+}
