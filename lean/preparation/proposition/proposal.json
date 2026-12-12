@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$",
+      "id": "divisor-sum",
+      "lean_fragment": "  let g (k : ℕ) : ℚ :=\n    Finset.sum k.divisors (fun d => 1 / (ArithmeticFunction.sigma 1 d : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All arguments and divisors in these sums are positive integers, and the reciprocal sum is taken in the rational numbers.",
+      "id": "positive-rational-domain",
+      "lean_fragment": "  let g (k : ℕ) : ℚ :=\n    Finset.sum k.divisors (fun d => 1 / (ArithmeticFunction.sigma 1 d : ℚ))\n  let primorial (n : ℕ) : ℕ :=\n    Finset.prod ((Finset.range (n + 1)).filter Nat.Prime) id\n  let candidate : ℕ := primorial 349 * primorial 23 * primorial 7 * primorial 5 *\n    primorial 3 ^ 2 * primorial 2 ^ 3\n  IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (7 : ℤ)} candidate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x^{\\#}=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$ for the product of all primes at most $x$.",
+      "id": "primorial",
+      "lean_fragment": "  let primorial (n : ℕ) : ℕ :=\n    Finset.prod ((Finset.range (n + 1)).filter Nat.Prime) id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$N=349^{\\#}\\cdot 23^{\\#}\\cdot 7^{\\#}\\cdot 5^{\\#}\\cdot (3^{\\#})^2\\cdot (2^{\\#})^3.$$",
+      "id": "candidate",
+      "lean_fragment": "  let candidate : ℕ := primorial 349 * primorial 23 * primorial 7 * primorial 5 *\n    primorial 3 ^ 2 * primorial 2 ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $N$ the least positive integer $k$ with $\\lfloor g(k)\\rfloor=7$, as Hiroaki Yamanouchi proposed?",
+      "id": "attainment",
+      "lean_fragment": "  IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (7 : ℤ)} candidate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $N$ the least positive integer $k$ with $\\lfloor g(k)\\rfloor=7$, as Hiroaki Yamanouchi proposed?",
+      "id": "global-lower-bound",
+      "lean_fragment": "  IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (7 : ℤ)} candidate",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9083b39f3617484ac8caf67695ec2596d576c4de",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes the proposed integer and asks whether it reaches the seventh level and is at most every positive integer at that level.",
+      "credit": "Jaroslav Krizek created the encyclopedia entry. Hiroaki Yamanouchi proposed the specific seventh term in a signed comment dated December thirty-first, two thousand fifteen.",
+      "motivation": "The encyclopedia sequence records the least positive integer whose reciprocal divisor-sum total has a given integer part. The seventh term was proposed as a product of primorials.",
+      "statement": "For a positive integer $k$, define\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\nWrite $x^{\\#}=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$ for the product of all primes at most $x$. Set\n\n$$N=349^{\\#}\\cdot 23^{\\#}\\cdot 7^{\\#}\\cdot 5^{\\#}\\cdot (3^{\\#})^2\\cdot (2^{\\#})^3.$$\n\nIs $N$ the least positive integer $k$ with $\\lfloor g(k)\\rfloor=7$, as Hiroaki Yamanouchi proposed?",
+      "title": "Proposed seventh minimum for reciprocal divisor-sum totals"
+    },
+    "zh": {
+      "contribution": "形式化固定原评论的候选，要求它达到第七层，并且小于或等于第七层的每个正整数。",
+      "credit": "Jaroslav Krizek 创建了百科条目。Hiroaki Yamanouchi 于二〇一五年十二月三十一日在署名评论中给出第七项的具体候选。",
+      "motivation": "这条百科数列记录约数和倒数之和的整数部分等于指定值的最小正整数。第七项有一个以若干素数连乘积表示的候选。",
+      "statement": "对正整数 $k$，定义\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\n记 $x^{\\#}=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$ 为不超过 $x$ 的所有素数之积。令\n\n$$N=349^{\\#}\\cdot 23^{\\#}\\cdot 7^{\\#}\\cdot 5^{\\#}\\cdot (3^{\\#})^2\\cdot (2^{\\#})^3.$$\n\nHiroaki Yamanouchi 所给的 $N$ 是否为使 $\\lfloor g(k)\\rfloor=7$ 成立的最小正整数 $k$？",
+      "title": "约数和倒数总和的第七层最小元猜测"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-071421-EC10-ReciprocalSigmaProposedSeventhMinimum",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded. One is positive and gives a sum of one. A total of seven qualifies and a total of eight is excluded. The primorial includes a prime equal to its bound.",
+    "correspondence": {
+      "conclusion": "The candidate must itself be eligible and must be at most every eligible positive integer.",
+      "correspondence": "The natural divisor finset, rational division, prime-filtered bounded product, integer floor and IsLeast translate the obligations of the frozen prose.",
+      "definitions": "The divisor sum uses exponent one. The outer sum adds its reciprocals over positive divisors. The primorial is the product of primes up to and including its bound.",
+      "hypotheses": "The index is fixed at seven. An eligible argument is a strictly positive integer with rational reciprocal divisor-sum total whose floor equals seven.",
+      "reviewer": "site-review-o0ldhnHmosijC4o_qT8GAKsT-buuWlo0n-WDojzJCyA",
+      "scope": "The target covers the proposed seventh term from Yamanouchi’s signed comment. The same-entry questions about integrality and common minima have independent source locations.",
+      "source_statement": "The OEIS definition of the sequence and Yamanouchi’s signed comment together ask whether the specified primorial product is the seventh term."
+    },
+    "dependencies": "The frozen target uses Mathlib divisors, the divisor-sum arithmetic function, primality, integer floor and the order predicate IsLeast. The OEIS sequence definition supplies the meaning of the seventh term.",
+    "domains": "Arguments and divisors are positive integers in the source. Lean uses natural numbers with explicit positivity for eligible arguments and rational values for the outer sum.",
+    "nonvacuity": "IsLeast requires membership of the proposed candidate as well as a comparison against every member. The archived rational value places the candidate strictly between seven and eight.",
+    "preparer": "site-publication-9083b39f3617484ac8caf67695ec2596d576c4de",
+    "reviewer": "site-review-o0ldhnHmosijC4o_qT8GAKsT-buuWlo0n-WDojzJCyA",
+    "source_sha256": "683a28ee0499d32bca051ee2c190543f12fc2169dc2b34aac38e7b3f7d6205db",
+    "target_digest": "4aac30ffaa6363df3d88c9c1bc8129ccec9a5bb7ccc9830a39a0677cc0e06fce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hiroaki Yamanouchi"
+    ],
+    "locator": "Comments, Hiroaki Yamanouchi’s comment of December 31, 2015, proposing the seventh term.",
+    "path": "README.md",
+    "prior_credit": "Hiroaki Yamanouchi proposed this seventh term as a product of primorials.",
+    "revision": "9083b39f3617484ac8caf67695ec2596d576c4de",
+    "sha256": "683a28ee0499d32bca051ee2c190543f12fc2169dc2b34aac38e7b3f7d6205db"
+  },
+  "source_digest": "683a28ee0499d32bca051ee2c190543f12fc2169dc2b34aac38e7b3f7d6205db",
+  "sources": {
+    "README.md": {
+      "sha256": "683a28ee0499d32bca051ee2c190543f12fc2169dc2b34aac38e7b3f7d6205db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let g (k : ℕ) : ℚ :=\n    Finset.sum k.divisors (fun d => 1 / (ArithmeticFunction.sigma 1 d : ℚ))\n  let primorial (n : ℕ) : ℕ :=\n    Finset.prod ((Finset.range (n + 1)).filter Nat.Prime) id\n  let candidate : ℕ := primorial 349 * primorial 23 * primorial 7 * primorial 5 *\n    primorial 3 ^ 2 * primorial 2 ^ 3\n  IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (7 : ℤ)} candidate\n",
+    "state": "preparing",
+    "target_digest": "4aac30ffaa6363df3d88c9c1bc8129ccec9a5bb7ccc9830a39a0677cc0e06fce"
+  },
+  "target_id": "proposition"
+}

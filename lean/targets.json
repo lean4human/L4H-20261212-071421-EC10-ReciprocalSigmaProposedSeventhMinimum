@@ -24,6 +24,30 @@
           "value": "第七项的猜测同时要求给定候选达到该层级，并要求该层级中的所有正整数自变量都不小于候选。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded. One is positive and gives a sum of one. A total of seven qualifies and a total of eight is excluded. The primorial includes a prime equal to its bound.",
+        "correspondence": {
+          "conclusion": "The candidate must itself be eligible and must be at most every eligible positive integer.",
+          "correspondence": "The natural divisor finset, rational division, prime-filtered bounded product, integer floor and IsLeast translate the obligations of the frozen prose.",
+          "definitions": "The divisor sum uses exponent one. The outer sum adds its reciprocals over positive divisors. The primorial is the product of primes up to and including its bound.",
+          "hypotheses": "The index is fixed at seven. An eligible argument is a strictly positive integer with rational reciprocal divisor-sum total whose floor equals seven.",
+          "reviewer": "site-review-o0ldhnHmosijC4o_qT8GAKsT-buuWlo0n-WDojzJCyA",
+          "scope": "The target covers the proposed seventh term from Yamanouchi’s signed comment. The same-entry questions about integrality and common minima have independent source locations.",
+          "source_statement": "The OEIS definition of the sequence and Yamanouchi’s signed comment together ask whether the specified primorial product is the seventh term."
+        },
+        "dependencies": "The frozen target uses Mathlib divisors, the divisor-sum arithmetic function, primality, integer floor and the order predicate IsLeast. The OEIS sequence definition supplies the meaning of the seventh term.",
+        "domains": "Arguments and divisors are positive integers in the source. Lean uses natural numbers with explicit positivity for eligible arguments and rational values for the outer sum.",
+        "evidence": {
+          "audit_sha256": "173b4f32a42946e72b5257677c8f7cf3f209da26f78679a77ebc3438231e2cc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "623a688e4132980380b13d37d305b5eeaa06de8098d9d152d36cb0f818c3190d"
+        },
+        "nonvacuity": "IsLeast requires membership of the proposed candidate as well as a comparison against every member. The archived rational value places the candidate strictly between seven and eight.",
+        "preparer": "site-publication-9083b39f3617484ac8caf67695ec2596d576c4de",
+        "reviewer": "site-review-o0ldhnHmosijC4o_qT8GAKsT-buuWlo0n-WDojzJCyA",
+        "source_sha256": "683a28ee0499d32bca051ee2c190543f12fc2169dc2b34aac38e7b3f7d6205db",
+        "target_digest": "4aac30ffaa6363df3d88c9c1bc8129ccec9a5bb7ccc9830a39a0677cc0e06fce"
+      },
       "source": {
         "authors": [
           "Hiroaki Yamanouchi"
@@ -34,7 +58,7 @@
         "revision": "9083b39f3617484ac8caf67695ec2596d576c4de",
         "sha256": "683a28ee0499d32bca051ee2c190543f12fc2169dc2b34aac38e7b3f7d6205db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4aac30ffaa6363df3d88c9c1bc8129ccec9a5bb7ccc9830a39a0677cc0e06fce"
     }
   }
