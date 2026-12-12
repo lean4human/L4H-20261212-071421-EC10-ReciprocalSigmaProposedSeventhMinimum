@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-071421-EC10-ReciprocalSigmaProposedSeventhMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, define\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\nWrite $x^{\\#}=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$ for the product of all primes at most $x$. Set\n\n$$N=349^{\\#}\\cdot 23^{\\#}\\cdot 7^{\\#}\\cdot 5^{\\#}\\cdot (3^{\\#})^2\\cdot (2^{\\#})^3.$$\n\nIs $N$ the least positive integer $k$ with $\\lfloor g(k)\\rfloor=7$, as Hiroaki Yamanouchi proposed?",
+          "title": "Proposed seventh minimum for reciprocal divisor-sum totals",
+          "value": "The proposed seventh term requires both attainment at the stated candidate and a lower bound on all positive arguments at that floor level."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，定义\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\n记 $x^{\\#}=\\prod_{p\\le x,\\ p\\ \\mathrm{prime}}p$ 为不超过 $x$ 的所有素数之积。令\n\n$$N=349^{\\#}\\cdot 23^{\\#}\\cdot 7^{\\#}\\cdot 5^{\\#}\\cdot (3^{\\#})^2\\cdot (2^{\\#})^3.$$\n\nHiroaki Yamanouchi 所给的 $N$ 是否为使 $\\lfloor g(k)\\rfloor=7$ 成立的最小正整数 $k$？",
+          "title": "约数和倒数总和的第七层最小元猜测",
+          "value": "第七项的猜测同时要求给定候选达到该层级，并要求该层级中的所有正整数自变量都不小于候选。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hiroaki Yamanouchi"
+        ],
+        "locator": "Comments, Hiroaki Yamanouchi’s comment of December 31, 2015, proposing the seventh term.",
+        "path": "README.md",
+        "prior_credit": "Hiroaki Yamanouchi proposed this seventh term as a product of primorials.",
+        "revision": "9083b39f3617484ac8caf67695ec2596d576c4de",
+        "sha256": "683a28ee0499d32bca051ee2c190543f12fc2169dc2b34aac38e7b3f7d6205db"
+      },
+      "state": "preparing",
+      "target_digest": "4aac30ffaa6363df3d88c9c1bc8129ccec9a5bb7ccc9830a39a0677cc0e06fce"
+    }
+  }
 }
